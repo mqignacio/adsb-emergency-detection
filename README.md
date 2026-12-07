@@ -215,6 +215,11 @@ re-execute them, follow Quickstart above and compare against `results/project/`.
    baseline band power is already large is harder to move.
 7. The figures render in Arial. The style asks for Optima and Source Sans 3, and neither font is
    installed on MATLAB Online, so the style helper falls back and prints the fallback on every run.
+8. `checkcode` reports six preallocation suggestions: one in `prepareFlightData.m`, four in
+   `evaluateTimeDomainDetectors.m`, and one in the implementation report. Each one flags an array
+   that grows inside a loop. They are performance notes and not correctness defects. The code is
+   left exactly as it ran so the recorded results stay reproducible, and the cleanup is tracked as
+   separate work.
 
 ## License
 
