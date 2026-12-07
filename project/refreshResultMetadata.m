@@ -75,7 +75,9 @@ if ~any(T.Properties.VariableNames == colName)
 end
 s = T.(colName);
 updated = s;
-updated(s == map(1)) = map(2);
+for r = 1:size(map, 1)
+    updated(updated == map(r, 1)) = map(r, 2);
+end
 nChanged = sum(updated ~= s);
 T.(colName) = updated;
 end

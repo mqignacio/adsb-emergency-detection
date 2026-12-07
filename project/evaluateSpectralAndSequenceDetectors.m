@@ -102,7 +102,7 @@ switch arm
         end
         [scores, ~, floors] = bandPowerScores(W, P, kinds, splits);
         fprintf("band floors %s\n", mat2str(floors, 3));
-        note = "frequency arm, band power against the record baseline, 12 features";
+        note = "spectral arm, band power against the record baseline, 12 features";
     case "stft"
         ckpt = fullfile(opts.InterimDir, "checkpoint_stft.mat");
         [F, complete] = windowStftFeatures(W, Checkpoint=ckpt, ...
@@ -116,7 +116,7 @@ switch arm
         M = trainStftClassifier(W, F, Seed=opts.Seed);
         save(fullfile(opts.InterimDir, "stft_classifier.mat"), "M");
         scores = stftScores(M, F);
-        note = "frequency arm, ridge logistic on STFT features, within-emergency labels, normal windows are a transfer test";
+        note = "spectral arm, ridge logistic on STFT features, within-emergency labels, normal windows are a transfer test";
     case "lstm"
         S = trainLstmAutoencoder(W, Epochs=opts.LstmEpochs, ...
             Seed=opts.Seed, MaxWindows=opts.LstmMaxWindows, ...
@@ -247,7 +247,9 @@ if ~any(T.Properties.VariableNames == colName)
     return
 end
 s = T.(colName);
-s(s == map(1)) = map(2);
+for r = 1:size(map, 1)
+    s(s == map(r, 1)) = map(r, 2);
+end
 T.(colName) = s;
 end
 
