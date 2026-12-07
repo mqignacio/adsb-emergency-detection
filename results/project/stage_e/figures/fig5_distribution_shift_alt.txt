@@ -1,0 +1,1 @@
+Median ground speed, absolute vertical rate and altitude for 818 emergency pre-onset segments and 1699 normal segments. The medians are close, while the record lengths differ (median 239 against 176 grid points) and the gap fraction differs (2.0 against 0.0 percent), so the two sources are not identical in coverage.

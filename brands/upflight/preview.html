@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UP Radar Scope — Brand Preview</title>
+<style>
+:root {
+  --color-background: #FFFFFF;
+  --color-surface: #F2F6FA;
+  --color-foreground: #1B2836;
+  --color-muted: #52657A;
+  --color-border: #D5DFE8;
+  --color-accent: #1F3A5F;
+  --color-accent-secondary: #4A7BA6;
+  --color-brand-maroon: #78223C;
+  --color-brand-forest: #235641;
+  --color-brand-gold: #E9B34C;
+  --color-brand-folio-orange: #F08634;
+  --color-brand-slate: #395A57;
+  --color-success: #235641;
+  --color-warning: #E9B34C;
+  --color-danger: #78223C;
+  --color-chart-1: #1F3A5F;
+  --color-chart-2: #E9B34C;
+  --color-chart-3: #235641;
+  --color-chart-4: #4A7BA6;
+  --color-chart-5: #78223C;
+  --color-chart-6: #8BADCB;
+  --color-chart-7: #F08634;
+  --color-chart-8: #395A57;
+  --font-family-display: Optima, Marcellus, Candara, sans-serif;
+  --font-family-body: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  --font-family-mono: "JetBrains Mono", Menlo, monospace;
+  --font-weight-heading: 700;
+  --font-weight-body: 400;
+  --font-style-heading: normal;
+  --dimension-spacing-base: 8px;
+  --dimension-radius-card: 2px;
+  --dimension-radius-button: 2px;
+  --dimension-border-width: 1px;
+  --shadow-card: 0px 1px 2px 0px #1F3A5F1A;
+  --motion-duration-fast: 200ms;
+  --motion-duration-base: 600ms;
+  --motion-duration-slow: 1200ms;
+  --motion-easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 40px;
+    background: var(--color-background, #FFFFFF);
+    color: var(--color-foreground, #1A1A1A);
+    font-family: var(--font-family-body, sans-serif);
+    font-size: 16px; line-height: 1.5;
+  }
+  h1, h2, h3 { font-family: var(--font-family-display, sans-serif); font-weight: var(--font-weight-heading, 700); margin: 0 0 8px; }
+  h1 { font-size: 32px; }
+  h2 { font-size: 22px; margin-top: 40px; padding-bottom: 8px; border-bottom: var(--dimension-border-width, 1px) solid var(--color-border, #E0E0E0); }
+  .one-liner { color: var(--color-muted, #6C757D); margin: 0 0 16px; }
+  section { margin-bottom: 24px; }
+  code { font-family: var(--font-family-mono, monospace); font-size: 0.9em; }
+
+  /* Swatch grid */
+  .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: calc(var(--dimension-spacing-base, 8px) * 2); }
+  .swatch-card { border: var(--dimension-border-width, 1px) solid var(--color-border, #E0E0E0); border-radius: var(--dimension-radius-card, 8px); overflow: hidden; }
+  .swatch { height: 72px; }
+  .swatch-name { font-weight: 600; padding: 8px 12px 0; font-size: 14px; }
+  .swatch-hex { font-family: var(--font-family-mono, monospace); color: var(--color-muted, #6C757D); padding: 0 12px; font-size: 13px; }
+  .swatch-role { color: var(--color-muted, #6C757D); padding: 4px 12px 10px; font-size: 12px; }
+
+  /* Typography specimen */
+  .type-line { display: flex; align-items: baseline; gap: 16px; padding: 10px 0; border-bottom: 1px dashed var(--color-border, #E0E0E0); }
+  .type-label { font-family: var(--font-family-mono, monospace); font-size: 13px; color: var(--color-muted, #6C757D); min-width: 170px; }
+  .type-sample { font-size: 20px; }
+  table.hierarchy, table.motion { border-collapse: collapse; width: 100%; margin-top: 16px; }
+  table.hierarchy th, table.hierarchy td, table.motion th, table.motion td { border: var(--dimension-border-width, 1px) solid var(--color-border, #E0E0E0); padding: 8px 12px; text-align: left; font-size: 14px; }
+  table.hierarchy th, table.motion th { background: var(--color-surface, #F5F5F5); font-family: var(--font-family-display, sans-serif); }
+  .note { color: var(--color-muted, #6C757D); }
+  .sting-note { color: var(--color-muted, #6C757D); margin-top: 12px; }
+
+  /* Components */
+  .component-row { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--dimension-spacing-base, 8px) * 3); }
+  .c-btn {
+    background: var(--color-accent, #8D4F58); color: var(--color-background, #FFFFFF);
+    border: none; border-radius: var(--dimension-radius-button, 4px);
+    padding: 10px 22px; font-size: 16px; cursor: default;
+    font-family: var(--font-family-body, sans-serif);
+  }
+  .c-card {
+    background: var(--color-surface, #F5F5F5); border: var(--dimension-border-width, 1px) solid var(--color-border, #E0E0E0);
+    border-radius: var(--dimension-radius-card, 8px); padding: 16px 20px; max-width: 320px;
+    box-shadow: var(--shadow-card, none);
+  }
+  .c-card-title { font-family: var(--font-family-display, sans-serif); font-weight: var(--font-weight-heading, 700); margin-bottom: 4px; }
+  .c-card-body { font-size: 14px; color: var(--color-muted, #6C757D); }
+  .c-badge {
+    background: var(--color-accent, #8D4F58); color: var(--color-background, #FFFFFF);
+    border-radius: 999px; padding: 4px 14px; font-size: 13px;
+  }
+
+  /* Chart palette strip */
+  .chart-strip { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+  .chart-chip-wrap { text-align: center; }
+  .chart-chip { width: 84px; height: 42px; border-radius: 4px; }
+  .chart-label { font-family: var(--font-family-mono, monospace); font-size: 12px; color: var(--color-muted, #6C757D); margin-top: 4px; }
+  .chart-hex { font-family: var(--font-family-mono, monospace); font-size: 11px; color: var(--color-muted, #6C757D); }
+  .mini-bars { margin-top: 8px; }
+  .mini-bar-row { display: flex; align-items: center; gap: 12px; margin-top: 8px; color: var(--color-muted, #6C757D); font-size: 13px; }
+  .mini-bar { height: 26px; border-radius: 3px; }
+
+  footer { margin-top: 48px; padding-top: 16px; border-top: var(--dimension-border-width, 1px) solid var(--color-border, #E0E0E0); color: var(--color-muted, #6C757D); font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>UP Radar Scope</h1>
+<p class="one-liner">The AI 321 mini-project&#x27;s operational identity — UP institutional anchors (maroon, forest, gold, Optima) fused with an aviation radar-scope aesthetic of deep navy, steel blue, hairline instrument furniture, and reserved alert semantics.</p>
+
+<section>
+  <h2>Color Palette</h2>
+  <div class="swatch-grid">
+          <div class="swatch-card"><div class="swatch" style="background:#FFFFFF"></div><div class="swatch-name">color.background</div><div class="swatch-hex">#FFFFFF</div><div class="swatch-role">Page, figure, and app canvas base. White is mandatory: IEEE paper figures and MATLAB Online must render on white (MATLAB Online defaults to a dark theme; the brand forces white).</div></div>
+          <div class="swatch-card"><div class="swatch" style="background:#F2F6FA"></div><div class="swatch-name">color.surface</div><div class="swatch-hex">#F2F6FA</div><div class="swatch-role">Cool steel off-white for app panels, cards, and inset axes.</div></div>
+          <div class="swatch-card"><div class="swatch" style="background:#1B2836"></div><div class="swatch-name">color.foreground</div><div class="swatch-hex">#1B2836</div><div class="swatch-role">Primary text and axis ink. Near-black with a navy cast so text and radar lines share a family.</div></div>
+          <div class="swatch-card"><div class="swatch" style="background:#52657A"></div><div class="swatch-name">color.muted</div><div class="swatch-hex">#52657A</div><div class="swatch-role">Secondary text, captions, tick labels. Steel gray-blue.</div></div>
+          <div class="swatch-card"><div class="swatch" style="background:#D5DFE8"></div><div class="swatch-name">color.border</div><div class="swatch-hex">#D5DFE8</div><div class="swatch-role">Hairline rules, axis spines, range rings at rest.</div></div>
+          <div class="swatch-card"><div class="swatch" style="background:#1F3A5F"></div><div class="swatch-name">color.accent</div><div class="swatch-hex">#1F3A5F</div><div class="swatch-role">Radar Navy — the brand&#x27;s primary identity color. Leads the time-domain arm and all primary UI chrome.</div></div>
+          <div class="swatch-card"><div class="swatch" style="background:#4A7BA6"></div><div class="swatch-name">color.accentSecondary</div><div class="swatch-hex">#4A7BA6</div><div class="swatch-role">Steel Blue — the second data family. Leads the frequency-domain arm.</div></div>
+          <div class="swatch-card"><div class="swatch" style="background:#78223C"></div><div class="swatch-name">color.brand.maroon</div><div class="swatch-hex">#78223C</div><div class="swatch-role">UP Maroon — the University&#x27;s primary institutional color, reserved in this brand for the emergency flag/alert semantics.</div></div>
+          <div class="swatch-card"><div class="swatch" style="background:#235641"></div><div class="swatch-name">color.brand.forest</div><div class="swatch-hex">#235641</div><div class="swatch-role">UP Forest Green — institutional anchor; marks nominal flight and success states.</div></div>
+          <div class="swatch-card"><div class="swatch" style="background:#E9B34C"></div><div class="swatch-name">color.brand.gold</div><div class="swatch-hex">#E9B34C</div><div class="swatch-role">UP Gold — institutional anchor; marks highlights, selected series, and threshold lines. Never body text on white.</div></div>
+          <div class="swatch-card"><div class="swatch" style="background:#F08634"></div><div class="swatch-name">color.brand.folioOrange</div><div class="swatch-hex">#F08634</div><div class="swatch-role">Folio Orange — carried from the UP deck&#x27;s functional accent; warm contrast series in multi-series detail plots.</div></div>
+          <div class="swatch-card"><div class="swatch" style="background:#395A57"></div><div class="swatch-name">color.brand.slate</div><div class="swatch-hex">#395A57</div><div class="swatch-role">Slate Teal — carried from the UP deck&#x27;s dark field color; extra dark series for dense overlays.</div></div>
+          <div class="swatch-card"><div class="swatch" style="background:#235641"></div><div class="swatch-name">color.success</div><div class="swatch-hex">#235641</div><div class="swatch-role">Nominal flight / pass state. Token alias of brand.forest — aviation semantics on the UP anchor.</div></div>
+          <div class="swatch-card"><div class="swatch" style="background:#E9B34C"></div><div class="swatch-name">color.warning</div><div class="swatch-hex">#E9B34C</div><div class="swatch-role">Threshold / caution state. Token alias of brand.gold.</div></div>
+          <div class="swatch-card"><div class="swatch" style="background:#78223C"></div><div class="swatch-name">color.danger</div><div class="swatch-hex">#78223C</div><div class="swatch-role">Emergency flag / alert state. Token alias of brand.maroon.</div></div>
+          <div class="swatch-card"><div class="swatch" style="background:#1F3A5F"></div><div class="swatch-name">color.chart.1</div><div class="swatch-hex">#1F3A5F</div><div class="swatch-role">Series 1 — Radar Navy. Leads the time-domain arm.</div></div>
+          <div class="swatch-card"><div class="swatch" style="background:#E9B34C"></div><div class="swatch-name">color.chart.2</div><div class="swatch-hex">#E9B34C</div><div class="swatch-role">Series 2 — UP Gold. Highlight and threshold lines.</div></div>
+          <div class="swatch-card"><div class="swatch" style="background:#235641"></div><div class="swatch-name">color.chart.3</div><div class="swatch-hex">#235641</div><div class="swatch-role">Series 3 — UP Forest. Nominal baseline series.</div></div>
+          <div class="swatch-card"><div class="swatch" style="background:#4A7BA6"></div><div class="swatch-name">color.chart.4</div><div class="swatch-hex">#4A7BA6</div><div class="swatch-role">Series 4 — Steel Blue. Leads the frequency-domain arm.</div></div>
+          <div class="swatch-card"><div class="swatch" style="background:#78223C"></div><div class="swatch-name">color.chart.5</div><div class="swatch-hex">#78223C</div><div class="swatch-role">Series 5 — UP Maroon. The alert series; appears only when an emergency flag is plotted.</div></div>
+          <div class="swatch-card"><div class="swatch" style="background:#8BADCB"></div><div class="swatch-name">color.chart.6</div><div class="swatch-hex">#8BADCB</div><div class="swatch-role">Series 6 — Light Steel. Fills, confidence bands, secondary overlays.</div></div>
+          <div class="swatch-card"><div class="swatch" style="background:#F08634"></div><div class="swatch-name">color.chart.7</div><div class="swatch-hex">#F08634</div><div class="swatch-role">Series 7 — Folio Orange. Warm contrast series for detail plots; forms the blue/orange pair with series 1.</div></div>
+          <div class="swatch-card"><div class="swatch" style="background:#395A57"></div><div class="swatch-name">color.chart.8</div><div class="swatch-hex">#395A57</div><div class="swatch-role">Series 8 — Slate Teal. Extra dark series for dense overlays.</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Typography</h2>
+          <div class="type-line"><span class="type-label">font.family.display</span><span class="type-sample" style="font-family:Optima, Marcellus, Candara, sans-serif;">Optima, Marcellus, Candara, sans-serif</span></div>
+          <div class="type-line"><span class="type-label">font.family.body</span><span class="type-sample" style="font-family:"Source Sans 3", "Segoe UI", Arial, sans-serif;">Source Sans 3, Segoe UI, Arial, sans-serif</span></div>
+          <div class="type-line"><span class="type-label">font.family.mono</span><span class="type-sample" style="font-family:"JetBrains Mono", Menlo, monospace;">JetBrains Mono, Menlo, monospace</span></div>
+          <table class="hierarchy"><tr><th>Role</th><th>Family</th><th>Size</th><th>Weight</th><th>Notes</th><th>Sample</th></tr><tr><td>Paper figure title</td><td>Optima (Marcellus in HTML)</td><td>9–10 pt in-print</td><td>700</td><td>Matches IEEE caption sizing discipline.</td><td><span style="font-family:"Optima (Marcellus in HTML)";font-weight:700;">Sample text 0123</span></td></tr><tr><td>Axis labels / in-figure text</td><td>Source Sans 3</td><td>7–8 pt in-print</td><td>400</td><td>The instrument-panel voice.</td><td><span style="font-family:"Source Sans 3";font-weight:400;">Sample text 0123</span></td></tr><tr><td>App screen title</td><td>Optima (Marcellus in HTML)</td><td>20 px</td><td>700</td><td></td><td><span style="font-family:"Optima (Marcellus in HTML)";font-weight:700;">Sample text 0123</span></td></tr><tr><td>App body / controls</td><td>Source Sans 3</td><td>14 px</td><td>400</td><td></td><td><span style="font-family:"Source Sans 3";font-weight:400;">Sample text 0123</span></td></tr><tr><td>Numeric readouts</td><td>JetBrains Mono</td><td>13 px</td><td>400</td><td>Timestamps, scores; tabular.</td><td><span style="font-family:"JetBrains Mono";font-weight:400;">Sample text 0123</span></td></tr></table>
+</section>
+
+<section>
+  <h2>Components</h2>
+          <div class="component-row">
+          <button class="c-btn">Primary Button</button>
+          <div class="c-card"><div class="c-card-title">Card</div><div class="c-card-body">Surface background, border, radius, and shadow from component tokens.</div></div>
+          <span class="c-badge">Badge</span>
+        </div>
+</section>
+
+<section>
+  <h2>Chart Palette</h2>
+  <div class="chart-strip">
+          <div class="chart-chip-wrap"><div class="chart-chip" style="background:#1F3A5F"></div><div class="chart-label">color.chart.1</div><div class="chart-hex">#1F3A5F</div></div>
+          <div class="chart-chip-wrap"><div class="chart-chip" style="background:#E9B34C"></div><div class="chart-label">color.chart.2</div><div class="chart-hex">#E9B34C</div></div>
+          <div class="chart-chip-wrap"><div class="chart-chip" style="background:#235641"></div><div class="chart-label">color.chart.3</div><div class="chart-hex">#235641</div></div>
+          <div class="chart-chip-wrap"><div class="chart-chip" style="background:#4A7BA6"></div><div class="chart-label">color.chart.4</div><div class="chart-hex">#4A7BA6</div></div>
+          <div class="chart-chip-wrap"><div class="chart-chip" style="background:#78223C"></div><div class="chart-label">color.chart.5</div><div class="chart-hex">#78223C</div></div>
+          <div class="chart-chip-wrap"><div class="chart-chip" style="background:#8BADCB"></div><div class="chart-label">color.chart.6</div><div class="chart-hex">#8BADCB</div></div>
+          <div class="chart-chip-wrap"><div class="chart-chip" style="background:#F08634"></div><div class="chart-label">color.chart.7</div><div class="chart-hex">#F08634</div></div>
+          <div class="chart-chip-wrap"><div class="chart-chip" style="background:#395A57"></div><div class="chart-label">color.chart.8</div><div class="chart-hex">#395A57</div></div>
+        <div class="mini-bars">
+          <div class="mini-bar-row"><div class="mini-bar" style="width:72%; background-color:#1F3A5F; background-image:repeating-linear-gradient(45deg, rgba(255,255,255,0.45) 0 6px, transparent 6px 12px);"></div><span>Series 1 (striped)</span></div>
+          <div class="mini-bar-row"><div class="mini-bar" style="width:44%; background-color:#E9B34C; background-image:radial-gradient(rgba(255,255,255,0.55) 2px, transparent 2.5px); background-size:14px 14px;"></div><span>Series 2 (dotted)</span></div>
+        </div>
+  </div>
+  <p class="note">Series are never color alone: the first two series pair color with stripe/dot patterns.</p>
+</section>
+
+<section>
+  <h2>Motion</h2>
+          <table class="motion"><tr><td>motion.duration.fast</td><td><code>200ms</code></td></tr><tr><td>motion.duration.base</td><td><code>600ms</code></td></tr><tr><td>motion.duration.slow</td><td><code>1200ms</code></td></tr><tr><td>motion.easing.standard</td><td><code>[0.4, 0, 0.2, 1]</code></td></tr></table><p class="sting-note">The only sanctioned motion: a single 600 ms sweep pulse when an emergency flag raises, and 200 ms control feedback. Durations: fast 200 ms, base 600 ms, slow 1200 ms; easing `[0.4, 0, 0.2, 1]`. Paper figures never animate. No video assets exist for this brand; if a demo video is produced, reuse the ...</p>
+</section>
+
+<footer>UP Radar Scope · slug <code>upflight</code> · version 1 · provenance created · created 2026-11-29</footer>
+</body>
+</html>

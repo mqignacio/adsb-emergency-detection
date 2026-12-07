@@ -1,0 +1,6 @@
+fig,id,why
+fig1_detection_vs_false_alarm,,"all five arms on the same operating points"
+fig2_detection_within_delay,,"share of all test flights detected within a delay budget"
+fig3_detected_emergency,RYR77FJ_20190807,"test emergency flagged by both arms with the highest band score"
+fig4_normal_records,3c56e6_EWG46T_normal_20230605T1600.csv and 4ca9bc_EIN525_normal_20230605T1200.csv,"test normal record with the most false flags, and a typical unflagged one"
+fig5_distribution_shift,,"distribution shift between the 2018-2020 emergency and 2023 normal sets"

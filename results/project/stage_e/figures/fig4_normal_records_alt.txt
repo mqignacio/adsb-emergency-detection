@@ -1,0 +1,1 @@
+Two real 2023 normal test records: 3c56e6_EWG46T_normal_20230605T1600.csv is flagged by band power and is a false alarm, while 4ca9bc_EIN525_normal_20230605T1200.csv stays below both thresholds.

@@ -1,0 +1,10 @@
+kind,split,label,GroupCount
+emergency,test,0,1322
+emergency,test,1,604
+emergency,train,0,3300
+emergency,train,1,2113
+emergency,validation,0,1003
+emergency,validation,1,1005
+normal,test,0,734
+normal,train,0,2226
+normal,validation,0,750

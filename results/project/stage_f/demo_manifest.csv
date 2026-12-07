@@ -1,0 +1,6 @@
+role,id,why,samples,windows,detected
+detected,RYR77FJ_20190807,test emergency flagged by both arms; the highest band-power score wins,751,18,1
+missed,PAC213_20191227,test emergency with post-onset windows that neither arm flags; the lowest band score wins,403,6,0
+delayed,BAW57K_20180319,test emergency the band-power arm first flags at least 10 minutes after the onset,868,22,1
+false flag,3c56e6_EWG46T_normal_20230605T1600.csv,test normal record with the most flagged windows,180,3,0
+clean,4ca9bc_EIN525_normal_20230605T1200.csv,test normal record with no flag whose band score is nearest the median,162,2,0

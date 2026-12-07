@@ -1,0 +1,1 @@
+One detected test emergency flight, RYR77FJ_20190807: AR(1) at 20 min and band power at 0 min after the first observed 7700 code. A maroon triangle marks each arm's first post-onset flag, which is the detection the table counts, and the four channel panels show the change in flight that produced it.

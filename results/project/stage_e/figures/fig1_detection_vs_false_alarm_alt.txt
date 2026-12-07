@@ -1,0 +1,1 @@
+Detection against the false-alarm rate for five detectors; Band power is highest at the 1 percent budget with 53 of 109 flights, against 35 for AR(1).

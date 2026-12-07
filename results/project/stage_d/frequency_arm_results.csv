@@ -1,0 +1,6 @@
+arm,threshold,test_emergency_flights,detected_flights,detection_rate,false_alarm_rate_window,false_alarm_rate_record,median_delay_s,emergency_period,normal_period,note
+ar1,1.59753333118422,109,35,0.321100917431193,0.00272479564032698,0.00586510263929619,0,2018-2020 worldwide,2023 Europe,"time arm, baseline comparison against the record pre-change median"
+ss,2.23394125893486,109,14,0.128440366972477,0.00681198910081744,0.0117302052785924,300,2018-2020 worldwide,2023 Europe,"time arm, baseline comparison against the record pre-change median"
+band,2.61055330511382,109,53,0.486238532110092,0.00953678474114441,0.0205278592375367,0,2018-2020 worldwide,2023 Europe,"frequency arm, band power against the record baseline, 12 features"
+stft,0.960204911722191,109,1,0.00917431192660551,0.0217983651226158,0.0293255131964809,2100,2018-2020 worldwide,2023 Europe,"frequency arm, ridge logistic on STFT features, within-emergency labels, normal windows are a transfer test"
+lstm,0.766225359759023,109,33,0.302752293577982,0.0108991825613079,0.0234604105571848,0,2018-2020 worldwide,2023 Europe,"raw-sequence baseline, LSTM autoencoder trained on normal windows, reconstruction error against the record baseline"

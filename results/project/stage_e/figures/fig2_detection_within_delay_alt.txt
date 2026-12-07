@@ -1,0 +1,1 @@
+Share of all 109 test flights detected within a delay budget; band power reaches 32 percent within 5 minutes and AR(1) reaches 17 percent immediately.

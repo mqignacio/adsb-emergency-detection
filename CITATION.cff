@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, cite this repository. If you use the results, cite the manuscript as well."
+title: "Time-Domain versus Frequency-Domain Detection of In-Flight Emergencies from ADS-B Flight Tracks"
+abstract: >-
+  A MATLAB pipeline and its recorded results for a controlled comparison of
+  time-domain and frequency-domain detectors on ADS-B flight tracks. Five
+  detectors score the same 13,057 analysis windows over 746 emergency records
+  and 1,699 normal records, under one flight-level split, one target
+  false-alarm budget, and one set of metrics.
+authors:
+  - family-names: Ignacio
+    given-names: Michael Q.
+    affiliation: "Artificial Intelligence Program, University of the Philippines Diliman"
+version: 1.0.0
+date-released: 2026-12-07
+repository-code: "https://github.com/mqignacio/adsb-emergency-detection"
+url: "https://github.com/mqignacio/adsb-emergency-detection"
+license: MIT
+keywords:
+  - ADS-B
+  - anomaly detection
+  - time-domain detection
+  - frequency-domain detection
+  - flight safety
+  - MATLAB
