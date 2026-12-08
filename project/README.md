@@ -57,10 +57,11 @@ absent on this release, so the innovation recursion is written in project code.
 10. `flightReplayApp` — the demo. It reads the bundle only, so it runs on a machine with the
    repository and nothing else. `exportDemoShots` writes the five print stills and
    `checkOfflineDemo` proves the offline claim.
-11. `ignacio_ai321_project` — the implementation report. It runs the whole pipeline and the test
-   suite in one file and leaves the five evaluation figures open so a Live Script shows them
-   inline. Save it as `.mlx` and run the whole file; `generateEvaluationFigures(KeepOpen=true)` is the only
-   difference from the plain stage order above.
+11. `ignacio_ai321_project` — the implementation report, in two forms. The plain script
+   `ignacio_ai321_project.m` runs as-is. The Live Script `ignacio_ai321_project.mlx` holds the same
+   text and is the version to read. Either one runs the whole pipeline and the test suite and
+   leaves the five evaluation figures open for inline display; `generateEvaluationFigures(KeepOpen=true)`
+   is the only difference from the plain stage order above.
 
 ## Inputs
 

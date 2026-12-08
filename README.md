@@ -102,9 +102,11 @@ intermediate data under `data/interim/project/`.
 7. `exportDemoBundle` writes the offline demo bundle and its manifest. `flightReplayApp` runs the
    demo. `checkOfflineDemo` proves the demo reads the bundle only.
 
-8. `ignacio_ai321_project` is the implementation report. It runs the whole pipeline and the test
-   suite in one file and leaves the five evaluation figures open for inline display. Save it as a
-   Live Script and run the whole file.
+8. `ignacio_ai321_project` is the implementation report, and it ships in two forms. The MATLAB
+   script `ignacio_ai321_project.m` runs as a plain script. The Live Script
+   `ignacio_ai321_project.mlx` holds the same text and is the version to open for reading. Both run
+   the whole pipeline and the test suite and leave the five evaluation figures open for inline
+   display.
 
 The two data paths are the only inputs you set. The report finds the project root by looking for
 `prepareFlightData.m`, and it accepts both the repository layout and the flat MATLAB Drive layout.
@@ -215,11 +217,11 @@ re-execute them, follow Quickstart above and compare against `results/project/`.
    baseline band power is already large is harder to move.
 7. The figures render in Arial. The style asks for Optima and Source Sans 3, and neither font is
    installed on MATLAB Online, so the style helper falls back and prints the fallback on every run.
-8. `checkcode` reports six preallocation suggestions: one in `prepareFlightData.m`, four in
-   `evaluateTimeDomainDetectors.m`, and one in the implementation report. Each one flags an array
-   that grows inside a loop. They are performance notes and not correctness defects. The code is
-   left exactly as it ran so the recorded results stay reproducible, and the cleanup is tracked as
-   separate work.
+8. `checkcode` reports preallocation suggestions in `prepareFlightData.m` (one) and
+   `evaluateTimeDomainDetectors.m` (four), and also in the implementation report. Each one flags
+   an array that grows inside a loop. They are performance notes and not correctness defects. The
+   code is left exactly as it ran so the recorded results stay reproducible, and the cleanup is
+   tracked as separate work.
 
 ## License
 
