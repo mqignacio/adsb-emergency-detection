@@ -187,7 +187,7 @@ with no data folder present, and fails if it finds a network call or a developme
 
 ## How this repository was verified
 
-The two Python checks were re-run on the packaged tree on 2026-12-07. The results
+The two Python checks were re-run on the packaged tree on 2026-12-08. The results
 recomputation printed `RESULT: PASS` with `[independent] mismatches=0` over all 20 operating
 points. The figure palette gate printed `5 of 5 figures passed`. The content scan of the packaged
 tree found no credential, private-path, or identity match. Its 45 long-hexadecimal hits are

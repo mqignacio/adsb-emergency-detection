@@ -12,7 +12,7 @@ authors:
     given-names: Michael Q.
     affiliation: "Artificial Intelligence Program, University of the Philippines Diliman"
 version: 1.0.0
-date-released: 2026-12-07
+date-released: 2026-12-08
 repository-code: "https://github.com/mqignacio/adsb-emergency-detection"
 url: "https://github.com/mqignacio/adsb-emergency-detection"
 license: MIT
