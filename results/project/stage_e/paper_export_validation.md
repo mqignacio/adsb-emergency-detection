@@ -120,3 +120,19 @@ Documented side effects outside this task's scope:
 - `exportDemoShots` stills will carry the license mark when regenerated for task 06.5.
 - `venture_artifact.md` refresh remains a minor 06.1 reconciliation item (not a blocker).
 - `ignacio_ai321_project.m` prose reconciliation remains with task 06.1 (F23).
+
+## Addendum (2026-12-09 08:13 PST, task 06.7)
+
+Task 06.7 cleared the six Code Analyzer preallocation suggestions and re-ran the pipeline from the
+cleaned code. Its effect on this record:
+
+- Eleven result files were rewritten by that re-run and every one is byte-identical to the copy
+  shipped in the 2026-12-08 release: the three stage A tables, both stage C score files with the
+  time-arm table, and the three stage D score files with both of its tables. No detector number moved.
+- The five stage E figures were re-rendered from the same scores. Their PNG pixel data is identical,
+  their PDF visible text is identical, and the PDF bytes differ only in the creation timestamp, the
+  document UUID, and the file identifier that MATLAB writes into every export.
+- The alt texts, `figure_manifest.csv` and `results_table.md` are byte-identical.
+
+The hashes recorded above therefore describe the 2026-12-04 export. They are history, not a live
+check of the current figure files.

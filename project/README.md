@@ -28,7 +28,8 @@ absent on this release, so the innovation recursion is written in project code.
 ## Run order
 
 1. `addpath(genpath("/MATLAB Drive/ai321_project"))`
-2. `runtests("tests")` — expect 75 passed, twelve of them for the demo app.
+2. `runtests("tests")` — expect 79 passed, twelve of them for the demo app and four for the
+   time-arm driver.
 3. `prepareFlightData` — loads both sources, writes the summaries and the shift table.
 4. `type results/project/stage_a/distribution_shift.csv` — the shift result.
 5. `buildAnalysisWindows` — builds the windows and the split.

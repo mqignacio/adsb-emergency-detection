@@ -74,8 +74,14 @@ fprintf("resolved parquet: %s\n", path);
 end
 
 function blocks = preOnsetBlocks(flights)
-blocks = struct([]);
-for k = 1:numel(flights)
+%PREONSETBLOCKS - The pre-onset part of every usable flight, in input order.
+% The result is preallocated to the flight count and then cut to the number of
+% usable flights, so the contents and the order match a growing array.
+nFlights = numel(flights);
+template = struct("id", "", "chan", [], "nGrid", 0, "hasGap", false);
+blocks = repmat(template, 1, nFlights);
+nUsed = 0;
+for k = 1:nFlights
     f = flights(k);
     if ~f.ok
         continue
@@ -85,17 +91,13 @@ for k = 1:numel(flights)
     else
         idx = 1:size(f.chan, 1);
     end
-    b = struct();
-    b.id = f.id;
-    b.chan = f.chan(idx, :);
-    b.nGrid = numel(idx);
-    b.hasGap = any(isnan(b.chan(:, 1)));
-    if isempty(blocks)
-        blocks = b;
-    else
-        blocks(end + 1) = b;
-    end
+    nUsed = nUsed + 1;
+    blocks(nUsed).id = f.id;
+    blocks(nUsed).chan = f.chan(idx, :);
+    blocks(nUsed).nGrid = numel(idx);
+    blocks(nUsed).hasGap = any(isnan(blocks(nUsed).chan(:, 1)));
 end
+blocks = blocks(1:nUsed);
 end
 
 function tbl = shiftTable(blocksA, labelA, segmentsB, labelB)

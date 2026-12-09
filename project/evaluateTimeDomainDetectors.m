@@ -52,7 +52,8 @@ labels = [W.label]';
 kinds = string({W.kind})';
 offsets = [W.onsetOffset]';
 
-rows = {};
+rows = cell(1, numel(opts.Arms));
+nRows = 0;
 for arm = opts.Arms
     fprintf("\n=== arm %s ===\n", arm);
     [models, L, complete] = ensureLevels(W, records, arm, opts);
@@ -82,7 +83,8 @@ for arm = opts.Arms
     fprintf("threshold %.4f from %d validation normal windows\n", ...
         thr, sum(valNormal));
 
-    rows{end + 1} = summarise(arm, thr, scores, ids, splits, labels, ...
+    nRows = nRows + 1;
+    rows{nRows} = summarise(arm, thr, scores, ids, splits, labels, ...
         kinds, offsets, opts);
 
     T = table(ids, splits, kinds, labels, offsets, scores, ...
@@ -91,7 +93,7 @@ for arm = opts.Arms
     writetable(T, fullfile(opts.OutDir, "scores_" + arm + ".csv"));
 end
 
-results = vertcat(rows{:});
+results = vertcat(rows{1:nRows});
 writetable(results, fullfile(opts.OutDir, "time_arm_results.csv"));
 disp(results);
 fprintf("wrote %s\n", fullfile(opts.OutDir, "time_arm_results.csv"));
@@ -102,16 +104,23 @@ function [models, L, complete] = ensureLevels(W, records, arm, opts)
 ckptPath = fullfile(opts.InterimDir, "checkpoint_" + arm + ".mat");
 nW = numel(W);
 nChan = 4;
+nRecords = numel(records);
 
-models = struct([]);
 L = nan(nW, nChan);
 done = strings(0, 1);
+models = struct([]);
+nModels = 0;
 
 if opts.Resume && isfile(ckptPath)
     S = load(ckptPath);
     models = S.models;
     L = S.L;
     done = string(S.done);
+    if isfield(S, "nModels")
+        nModels = S.nModels;
+    else
+        nModels = numel(models);
+    end
     fprintf("resumed checkpoint: %d records already fitted\n", numel(done));
 end
 
@@ -119,11 +128,27 @@ allIds = string({records.id})';
 todo = records(~ismember(allIds, done));
 fprintf("records to fit %d\n", numel(todo));
 
+% The fitted-model array is held at the largest size it can reach and the
+% fitted count is tracked beside it, so no assignment inside the loop changes
+% the array size. The count travels in the checkpoint, because the fitter can
+% skip a record and that leaves the array partly filled.
+if nRecords > 0
+    if isempty(models)
+        models = modelBuffer(arm, nRecords);
+    elseif numel(models) < nRecords
+        models(nRecords) = models(1);
+    end
+end
+doneBuf = strings(numel(done) + numel(todo), 1);
+doneBuf(1:numel(done)) = done;
+nDone = numel(done);
+
 nBatch = 0;
 complete = true;
 for start = 1:opts.BatchSize:numel(todo)
     if nBatch >= opts.MaxBatches
         complete = false;
+        models = models(1:nModels);
         return
     end
     stop = min(start + opts.BatchSize - 1, numel(todo));
@@ -131,21 +156,34 @@ for start = 1:opts.BatchSize:numel(todo)
     nBatch = nBatch + 1;
 
     [mb, nWarn] = fitRecordModels(batch, Arm=arm);
-    if ~isempty(mb)
-        if isempty(models)
-            models = mb;
-        else
-            models = alignModels(models, mb);
-            models = [models, mb];
-        end
+    if ~isempty(mb) && nRecords > 0
+        models = alignModels(models, mb);
+        mb = orderfields(mb, models);
+        models(nModels + 1:nModels + numel(mb)) = mb;
+        nModels = nModels + numel(mb);
         L = fillLevels(W, mb, L, arm);
     end
-    done = [done; string({batch.id})'];
+    doneBuf(nDone + 1:nDone + numel(batch)) = string({batch.id})';
+    nDone = nDone + numel(batch);
+    done = doneBuf(1:nDone);
 
-    save(ckptPath, "models", "L", "done", "-v7.3");
+    save(ckptPath, "models", "nModels", "L", "done", "-v7.3");
     fprintf("batch %d done: %d of %d records fitted, %d fits warned\n", ...
-        nBatch, numel(done), numel(records), nWarn);
+        nBatch, nDone, nRecords, nWarn);
 end
+models = models(1:nModels);
+end
+
+function buf = modelBuffer(arm, n)
+%MODELBUFFER - An empty model struct array with the fields this arm writes.
+% The field order matches FITRECORDMODELS, so a fitted batch can be assigned
+% into the buffer once the batch has been reordered to match.
+buf = struct("id", "", "refLength", 0, "a", nan(1, 4), "b", nan(1, 4), ...
+    "ref", nan(1, 4));
+if arm == "ss"
+    buf.ss = cell(1, 4);
+end
+buf = repmat(buf, 1, n);
 end
 
 function models = alignModels(models, mb)
@@ -189,16 +227,19 @@ nrmTest = test & kinds == "normal";
 
 emgIds = unique(ids(emgTest));
 detected = 0;
-delays = [];
+delays = zeros(1, numel(emgIds));
+nDelays = 0;
 for k = 1:numel(emgIds)
     here = emgTest & ids == emgIds(k);
     hit = here & flag;
     if any(hit)
         detected = detected + 1;
         firstHit = find(hit, 1);
-        delays(end + 1) = -offsets(firstHit) * opts.GridSeconds;
+        nDelays = nDelays + 1;
+        delays(nDelays) = -offsets(firstHit) * opts.GridSeconds;
     end
 end
+delays = delays(1:nDelays);
 
 nrmIds = unique(ids(nrmTest));
 falseRecords = 0;

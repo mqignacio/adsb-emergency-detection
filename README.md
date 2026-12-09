@@ -76,7 +76,7 @@ intermediate data under `data/interim/project/`.
    runtests("tests")
    ```
 
-   Expected result: 75 passed, 0 failed, 0 incomplete.
+   Expected result: 79 passed, 0 failed, 0 incomplete.
 
 2. `prepareFlightData` loads the emergency parquet and the normal CSV files, converts the units,
    preprocesses both sources, and writes the summaries, the distribution-shift table, and the
@@ -187,17 +187,23 @@ with no data folder present, and fails if it finds a network call or a developme
 
 ## How this repository was verified
 
-The two Python checks were re-run on the packaged tree on 2026-12-08. The results
-recomputation printed `RESULT: PASS` with `[independent] mismatches=0` over all 20 operating
-points. The figure palette gate printed `5 of 5 figures passed`. The content scan of the packaged
-tree found no credential, private-path, or identity match. Its 45 long-hexadecimal hits are
-recorded artifact hashes in `results/project/stage_a/normal_manifest.csv` and in
-`results/project/stage_e/paper_export_validation.md`, and each was read by hand.
+The two Python checks were re-run inside the packaged tree on 2026-12-09, and both passed. The
+results recomputation printed `RESULT: PASS` with `[independent] mismatches=0` over all 20 operating
+points. The figure palette gate printed `5 of 5 figures passed`. The content scan covered 119 files
+and found no credential, private-path, or identity match; its 45 long-hexadecimal hits are all
+64-character artifact hashes, 4 in `results/project/stage_a/normal_manifest.csv` and 41 in
+`results/project/stage_e/paper_export_validation.md`, and each was read by hand. `checkcode` reports
+no messages on `prepareFlightData.m`, `evaluateTimeDomainDetectors.m`, or
+`ignacio_ai321_project.m`, in either report form.
 
-The MATLAB numbers are recorded run values. They were not re-executed while the release was
-prepared, because this machine has no MATLAB installation and the pipeline runs in MATLAB Online
-through a copy-and-paste relay. The test count of 75 and the result tables carry that status. To
-re-execute them, follow Quickstart above and compare against `results/project/`.
+The MATLAB numbers were re-executed from this code in MATLAB Online on 2026-12-08, through a
+copy-and-paste relay, because this machine has no MATLAB installation. The suite printed 79 passed,
+0 failed, 0 incomplete. The eleven result files the re-run rewrote are byte-identical to the
+previously released copies: the three stage A tables, both stage C score files with the time-arm
+table, and the three stage D score files with both of its tables. The alt texts, the figure manifest
+and the results table are byte-identical as well. The figures were re-rendered from the same scores:
+their PNG pixels are identical, and the PDFs differ only in the export timestamp and document
+identifier that MATLAB writes into every export.
 
 ## Known limits
 
@@ -217,11 +223,6 @@ re-execute them, follow Quickstart above and compare against `results/project/`.
    baseline band power is already large is harder to move.
 7. The figures render in Arial. The style asks for Optima and Source Sans 3, and neither font is
    installed on MATLAB Online, so the style helper falls back and prints the fallback on every run.
-8. `checkcode` reports preallocation suggestions in `prepareFlightData.m` (one) and
-   `evaluateTimeDomainDetectors.m` (four), and also in the implementation report. Each one flags
-   an array that grows inside a loop. They are performance notes and not correctness defects. The
-   code is left exactly as it ran so the recorded results stay reproducible, and the cleanup is
-   tracked as separate work.
 
 ## License
 

@@ -33,10 +33,16 @@ clc; clear; close all;
 
 thisFile = string(mfilename("fullpath"));
 seeds = [string(fileparts(thisFile)); string(pwd)];
-candidates = [seeds; "/MATLAB Drive/ai321_project"];
-for k = 1:4
+nSeed = numel(seeds);
+nParent = 4;
+% Preallocated in the order the search has always used: both seeds, the
+% MATLAB Drive root, then each parent level of both seeds.
+candidates = strings(nSeed + 1 + nParent * nSeed, 1);
+candidates(1:nSeed) = seeds;
+candidates(nSeed + 1) = "/MATLAB Drive/ai321_project";
+for k = 1:nParent
     seeds = string(fileparts(seeds));
-    candidates = [candidates; seeds];
+    candidates(nSeed + 1 + (k - 1) * nSeed + (1:nSeed)) = seeds;
 end
 candidates = unique(candidates(candidates ~= ""), "stable");
 
